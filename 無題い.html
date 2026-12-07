@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>高校物理 基礎公式フラッシュカード60</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --text: #0f172a;
+    --sub: #475569;
+    --border: #cbd5e1;
+    --ok: #16a34a;
+    --ng: #dc2626;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100vh;
+  }
+  .container { width: 100%; max-width: 540px; }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 1.05rem; margin: 0; color: var(--primary-dark); }
+  .badge {
+    background: var(--primary); color: #fff;
+    padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: bold;
+  }
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
+  }
+  .tab {
+    border: 1px solid var(--border); background: #fff; color: var(--sub);
+    padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: bold;
+    white-space: nowrap; cursor: pointer;
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .controls {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 12px; font-size: 0.8rem;
+  }
+  .btn-sm {
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; font-size: 0.8rem; font-weight: bold; cursor: pointer;
+  }
+  .card-area {
+    perspective: 1000px; width: 100%; height: 310px; margin-bottom: 14px; cursor: pointer;
+  }
+  .card {
+    width: 100%; height: 100%; position: relative;
+    transition: transform 0.35s; transform-style: preserve-3d;
+  }
+  .card.flipped { transform: rotateY(180deg); }
+  .face {
+    position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+    background: var(--card-bg); border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08); border: 1px solid #e2e8f0;
+    padding: 20px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+  }
+  .back { transform: rotateY(180deg); background: #f8fafc; }
+  .cat-label {
+    position: absolute; top: 14px; left: 16px;
+    font-size: 0.75rem; font-weight: bold; color: var(--primary);
+    background: #dbeafe; padding: 3px 9px; border-radius: 6px;
+  }
+  .status-label {
+    position: absolute; top: 14px; right: 16px;
+    font-size: 0.75rem; font-weight: bold;
+  }
+  .front-title { font-size: 1.35rem; font-weight: bold; line-height: 1.45; }
+  .tap-hint {
+    position: absolute; bottom: 14px; font-size: 0.75rem; color: #94a3b8;
+  }
+  .formula {
+    font-size: 1.55rem; font-weight: bold; color: #0f172a;
+    background: #fff; border: 2px solid #bfdbfe; border-radius: 12px;
+    padding: 12px 18px; margin: 10px 0 12px; width: 100%;
+    font-family: "Times New Roman", serif; letter-spacing: 0.5px;
+  }
+  .vars { font-size: 0.85rem; color: var(--sub); margin-bottom: 8px; line-height: 1.4; }
+  .memo {
+    font-size: 0.82rem; color: #1e3a8a; background: #eff6ff;
+    padding: 8px 12px; border-radius: 8px; width: 100%; line-height: 1.4;
+  }
+  .judge-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;
+  }
+  .btn-ng {
+    background: #fee2e2; color: var(--ng); border: 1px solid #fca5a5;
+    padding: 12px; border-radius: 12px; font-weight: bold; font-size: 0.95rem; cursor: pointer;
+  }
+  .btn-ok {
+    background: #dcfce7; color: var(--ok); border: 1px solid #86efac;
+    padding: 12px; border-radius: 12px; font-weight: bold; font-size: 0.95rem; cursor: pointer;
+  }
+  .nav-row {
+    display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 8px;
+  }
+  .btn-nav {
+    background: #fff; border: 1px solid var(--border); padding: 12px;
+    border-radius: 12px; font-weight: bold; font-size: 0.95rem; cursor: pointer;
+  }
+  .btn-flip {
+    background: var(--primary); color: #fff; border: none; padding: 12px;
+    border-radius: 12px; font-weight: bold; font-size: 0.95rem; cursor: pointer;
+  }
+  sub, sup { font-size: 0.65em; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>⚡ 高校物理 基礎公式60</h1>
+    <div class="badge" id="counter">1 / 60</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-cat="all">すべて(60)</button>
+    <button class="tab" data-cat="力学">力学(20)</button>
+    <button class="tab" data-cat="熱力学">熱力学(8)</button>
+    <button class="tab" data-cat="波動">波動(10)</button>
+    <button class="tab" data-cat="電磁気">電磁気(16)</button>
+    <button class="tab" data-cat="原子">原子(6)</button>
+    <button class="tab" data-cat="weak">要復習のみ</button>
+  </div>
+
+  <div class="controls">
+    <span id="masteredCount">習得済み: 0 / 60</span>
+    <div>
+      <button class="btn-sm" onclick="shuffleDeck()">🔀 シャッフル</button>
+      <button class="btn-sm" onclick="resetProgress()">リセット</button>
+    </div>
+  </div>
+
+  <div class="card-area" onclick="flipCard()">
+    <div class="card" id="card">
+      <div class="face front">
+        <span class="cat-label" id="fCat">力学</span>
+        <span class="status-label" id="fStat"></span>
+        <div class="front-title" id="fTitle">等加速度直線運動の速度</div>
+        <div class="tap-hint">タップして公式を表示</div>
+      </div>
+      <div class="face back">
+        <span class="cat-label" id="bCat">力学</span>
+        <span class="status-label" id="bStat"></span>
+        <div class="formula" id="bFormula">v = v₀ + at</div>
+        <div class="vars" id="bVars">v₀: 初速度, a: 加速度, t: 時間</div>
+        <div class="memo" id="bMemo">初速度に時間経過で増えた分の速度を足す。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="judge-row">
+    <button class="btn-ng" onclick="markCard(false)">△ まだ曖昧（次へ）</button>
+    <button class="btn-ok" onclick="markCard(true)">◯ 完璧に覚えた！</button>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-nav" onclick="prevCard()">◀ 前へ</button>
+    <button class="btn-flip" onclick="flipCard()">裏返す</button>
+    <button class="btn-nav" onclick="nextCard()">次へ ▶</button>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  // 力学 (20)
+  {id:1, cat:"力学", t:"等加速度直線運動の速度", f:"v = v<sub>0</sub> + at", v:"v<sub>0</sub>:初速度, a:加速度, t:時間", m:"向き（正負）を最初に必ず決める。"},
+  {id:2, cat:"力学", t:"等加速度直線運動の変位", f:"x = v<sub>0</sub>t + ½at<sup>2</sup>", v:"x:変位, v<sub>0</sub>:初速度, a:加速度, t:時間", m:"v-tグラフの台形の面積を表す式。"},
+  {id:3, cat:"力学", t:"等加速度直線運動（時間tなし）", f:"v<sup>2</sup> − v<sub>0</sub><sup>2</sup> = 2ax", v:"v:後の速度, v<sub>0</sub>:初速度, a:加速度, x:変位", m:"問題文に時間tが与えられていないときに使う。"},
+  {id:4, cat:"力学", t:"重力（重さの大きさ）", f:"W = mg", v:"m:質量, g:重力加速度(約9.8m/s<sup>2</sup>)", m:"質量[kg]と重さ[N]を混同しないこと。"},
+  {id:5, cat:"力学", t:"フックの法則（ばねの弾性力）", f:"F = kx", v:"k:ばね定数[N/m], x:自然長からの伸び・縮み[m]", m:"自然長からの長さに注意する。"},
+  {id:6, cat:"力学", t:"静止摩擦力の最大値（最大摩擦力）", f:"f<sub>0</sub> = μN", v:"μ:静止摩擦係数, N:垂直抗力", m:"滑り出す直前だけ成立。静止中はつり合いで求める。"},
+  {id:7, cat:"力学", t:"動摩擦力の大きさ", f:"f' = μ'N", v:"μ':動摩擦係数, N:垂直抗力", m:"滑っている間は速さによらず常に一定。"},
+  {id:8, cat:"力学", t:"水圧の公式", f:"P = P<sub>0</sub> + ρhg", v:"P<sub>0</sub>:大気圧, ρ:水の密度, h:水深, g:重力加速度", m:"水面からの深さhに比例して大きくなる。"},
+  {id:9, cat:"力学", t:"浮力の大きさ（アルキメデスの原理）", f:"F = ρVg", v:"ρ:液体の密度, V:水中部分の体積, g:重力加速度", m:"物体の密度ではなく「周囲の液体の密度」を使う！"},
+  {id:10, cat:"力学", t:"運動方程式", f:"ma = F", v:"m:質量, a:加速度, F:物体に働く合力", m:"加速度の向きを正として「F = 進行方向の力 − 逆向きの力」で立てる。"},
+  {id:11, cat:"力学", t:"仕事の定義", f:"W = Fx cosθ", v:"F:力の大きさ, x:移動距離, θ:力と移動方向のなす角", m:"移動方向と垂直な力（垂直抗力など）がする仕事は0。"},
+  {id:12, cat:"力学", t:"仕事率", f:"P = W / t = Fv", v:"W:仕事, t:時間, F:力, v:速さ", m:"1秒あたりにする仕事[W = J/s]。"},
+  {id:13, cat:"力学", t:"運動エネルギー", f:"K = ½mv<sup>2</sup>", v:"m:質量, v:速さ", m:"仕事とエネルギーの関係：ΔK = W<sub>された</sub>。"},
+  {id:14, cat:"力学", t:"重力による位置エネルギー", f:"U = mgh", v:"m:質量, g:重力加速度, h:基準面からの高さ", m:"基準面（h=0）を自分で決めて統一する。"},
+  {id:15, cat:"力学", t:"弾性力による位置エネルギー", f:"U = ½kx<sup>2</sup>", v:"k:ばね定数, x:自然長からの伸び・縮み", m:"伸びても縮んでも常に正の値をとる。"},
+  {id:16, cat:"力学", t:"力学的エネルギー保存則", f:"½mv<sup>2</sup> + mgh + ½kx<sup>2</sup> = 一定", v:"保存力（重力・弾性力）のみ仕事をする場合", m:"摩擦力や空気抵抗が仕事をするときは成り立たない。"},
+  {id:17, cat:"力学", t:"運動量と力積の関係", f:"mv' − mv = FΔt", v:"mv:運動量, FΔt:力積", m:"ベクトル（向き）があるため、直線なら正負の符号をつける。"},
+  {id:18, cat:"力学", t:"はねかえり係数（反発係数）", f:"e = − (v<sub>1</sub>' − v<sub>2</sub>') / (v<sub>1</sub> − v<sub>2</sub>)", v:"v:衝突前の速度, v':衝突後の速度", m:"弾性衝突は e=1、完全非弾性衝突（合体）は e=0。"},
+  {id:19, cat:"力学", t:"等速円運動の向心力", f:"F = mv<sup>2</sup>/r = mrω<sup>2</sup>", v:"r:半径, v:速さ, ω:角速度 (v = rω)", m:"円の中心向きに加速度 a = v<sup>2</sup>/r = rω<sup>2</sup> が生じる。"},
+  {id:20, cat:"力学", t:"単振動の周期・万有引力", f:"T = 2π√(m/k) , F = GMm/r<sup>2</sup>", v:"m:質量, k:ばね定数, G:万有引力定数, r:距離", m:"単振り子の周期は T = 2π√(l/g)（質量mによらない）。"},
+
+  // 熱力学 (8)
+  {id:21, cat:"熱力学", t:"熱容量と比熱", f:"Q = CΔT = mcΔT", v:"Q:熱量[J], C:熱容量[J/K], m:質量[g], c:比熱[J/(g・K)]", m:"熱容量 C = mc。温度変化 ΔT は℃でもKでも同じ値。"},
+  {id:22, cat:"熱力学", t:"絶対温度とセルシウス温度", f:"T = t + 273", v:"T:絶対温度[K], t:セルシウス温度[℃]", m:"気体の公式では必ず絶対温度T[K]を使う。"},
+  {id:23, cat:"熱力学", t:"ボイル・シャルルの法則", f:"PV / T = 一定", v:"P:圧力, V:体積, T:絶対温度", m:"気体の物質量（モル数n）が一定のときに使える。"},
+  {id:24, cat:"熱力学", t:"理想気体の状態方程式", f:"PV = nRT", v:"n:物質量[mol], R:気体定数(8.31), T:絶対温度", m:"熱力学で最も基本となる方程式。"},
+  {id:25, cat:"熱力学", t:"単原子分子理想気体の内部エネルギー", f:"U = (3/2)nRT", v:"n:物質量, R:気体定数, T:絶対温度", m:"内部エネルギーは絶対温度Tだけで決まる。"},
+  {id:26, cat:"熱力学", t:"定圧変化で気体が外部にする仕事", f:"W<sub>した</sub> = PΔV", v:"P:一定の圧力, ΔV:体積の増加量", m:"膨張(ΔV>0)なら正、圧縮(ΔV<0)なら負。"},
+  {id:27, cat:"熱力学", t:"熱力学第一法則", f:"ΔU = Q − W<sub>した</sub>", v:"ΔU:内部エネルギー変化, Q:吸収熱量, W:外部にした仕事", m:"「もらった熱 − 外にした仕事 ＝ 自分の貯金の増加」。"},
+  {id:28, cat:"熱力学", t:"熱効率の定義", f:"e = W<sub>正味</sub> / Q<sub>in</sub> = (Q<sub>in</sub> − Q<sub>out</sub>) / Q<sub>in</sub>", v:"Q<sub>in</sub>:吸収した熱量の総和, Q<sub>out</sub>:放出した熱量の総和", m:"必ず 0 < e < 1 になる（100%にはならない）。"},
+
+  // 波動 (10)
+  {id:29, cat:"波動", t:"波の基本式", f:"v = fλ", v:"v:波の速さ, f:振動数[Hz], λ:波長[m]", m:"周期Tとの関係は f = 1/T。媒質が変わってもfは不変。"},
+  {id:30, cat:"波動", t:"弦を伝わる横波の速さ", f:"v = √(S / ρ)", v:"S:弦の張力[N], ρ:線密度[kg/m]", m:"基本振動では弦の長さ l = λ/2。"},
+  {id:31, cat:"波動", t:"気柱の共鳴（開管・閉管の基本振動）", f:"開管: l = λ/2 , 閉管: l = λ/4", v:"l:管の長さ, λ:波長", m:"開管は全倍音、閉管は奇数倍音（1,3,5倍…）のみ共鳴。"},
+  {id:32, cat:"波動", t:"音のドップラー効果", f:"f = {(V − v<sub>o</sub>) / (V − v<sub>s</sub>)} f<sub>0</sub>", v:"V:音速, v<sub>o</sub>:観測者の速度, v<sub>s</sub>:音源の速度", m:"「音源→観測者」の向きを正の向きとする。"},
+  {id:33, cat:"波動", t:"屈折の法則", f:"n<sub>1</sub> sin i = n<sub>2</sub> sin r", v:"n:絶対屈折率, i:入射角, r:屈折角", m:"速さ・波長は屈折率に反比例（v<sub>1</sub>/v<sub>2</sub> = λ<sub>1</sub>/λ<sub>2</sub> = n<sub>2</sub>/n<sub>1</sub>）。"},
+  {id:34, cat:"波動", t:"全反射の臨界角", f:"sin i<sub>0</sub> = n<sub>2</sub> / n<sub>1</sub>", v:"n<sub>1</sub>:屈折率大(水・ガラス), n<sub>2</sub>:屈折率小(空気)", m:"屈折率が「大→小」へ進むときだけ起こる。"},
+  {id:35, cat:"波動", t:"レンズの写像公式", f:"1/a + 1/b = 1/f", v:"a:物体までの距離, b:像までの距離, f:焦点距離", m:"凹レンズは f < 0、虚像は b < 0。倍率は m = |b/a|。"},
+  {id:36, cat:"波動", t:"波の干渉条件（同位相）", f:"|L<sub>1</sub> − L<sub>2</sub>| = mλ (強め合い)", v:"|L<sub>1</sub>−L<sub>2</sub>|:経路差, m=0,1,2…, λ:波長", m:"弱め合いは (m + ½)λ。逆位相の波源なら条件が逆転！"},
+  {id:37, cat:"波動", t:"ヤングの実験の明線間隔", f:"Δx = Lλ / d", v:"L:スクリーン距離, λ:波長, d:スリット間隔", m:"経路差の近似式 d sinθ ≒ dx/L から導かれる。"},
+  {id:38, cat:"波動", t:"薄膜の干渉（光路差と位相のずれ）", f:"2nd cos r = (m + ½)λ (強め合い)", v:"n:膜の屈折率, d:膜の厚さ, r:屈折角", m:"屈折率「小→大」の反射で位相がπ（半波長分）ずれる。"},
+
+  // 電磁気 (16)
+  {id:39, cat:"電磁気", t:"クーロンの法則（静電気力）", f:"F = k |q<sub>1</sub>q<sub>2</sub>| / r<sup>2</sup>", v:"k:比例定数(約9.0×10<sup>9</sup>), q:電気量[C], r:距離[m]", m:"同符号は斥力、異符号は引力。"},
+  {id:40, cat:"電磁気", t:"電場の定義と点電荷の電場", f:"F = qE , E = kQ / r<sup>2</sup>", v:"E:電場の強さ[N/C = V/m], q:電荷", m:"電場の向きは「+1Cの電荷が受ける力の向き」。"},
+  {id:41, cat:"電磁気", t:"一様な電場と電位差の関係", f:"V = Ed", v:"V:電位差[V], E:電場の強さ[V/m], d:電場方向の距離[m]", m:"電位は「+1Cあたりの位置エネルギー U = qV」。"},
+  {id:42, cat:"電磁気", t:"コンデンサーの基本式", f:"Q = CV", v:"Q:蓄えられる電気量[C], C:電気容量[F], V:電圧[V]", m:"孤立部分の電気量の総和は保存される。"},
+  {id:43, cat:"電磁気", t:"平行板コンデンサーの電気容量", f:"C = ε S / d", v:"ε:誘電率, S:極板面積, d:極板間隔", m:"比誘電率ε<sub>r</sub>の誘電体を入れると容量はε<sub>r</sub>倍になる。"},
+  {id:44, cat:"電磁気", t:"コンデンサーの静電エネルギー", f:"U = ½QV = ½CV<sup>2</sup> = Q<sup>2</sup> / (2C)", v:"Q:電気量, C:電気容量, V:電圧", m:"電池がした仕事は W = Q<sub>移動</sub> × V。"},
+  {id:45, cat:"電磁気", t:"電流の定義（ミクロな式）", f:"I = enSv", v:"e:電気素量, n:自由電子数密度, S:断面積, v:電子の平均の速さ", m:"1秒間に断面を通過する電気量[C/s = A]。"},
+  {id:46, cat:"電磁気", t:"オームの法則と抵抗率", f:"V = RI , R = ρ (l / S)", v:"R:抵抗[Ω], ρ:抵抗率[Ω・m], l:長さ, S:断面積", m:"長いほど抵抗大、太いほど抵抗小。"},
+  {id:47, cat:"電磁気", t:"消費電力とジュール熱", f:"P = IV = I<sup>2</sup>R = V<sup>2</sup>/R", v:"P:消費電力[W], ジュール熱 Q = Pt [J]", m:"直列はIが共通なのでI<sup>2</sup>R、並列はVが共通なのでV<sup>2</sup>/Rが便利。"},
+  {id:48, cat:"電磁気", t:"直線電流・円形電流・ソレノイドの磁場", f:"直線: H = I/(2πr) , 円形: H = I/(2r) , ソレノイド: H = nI", v:"H:磁場の強さ[A/m], n:1mあたりの巻数", m:"右ねじの法則で磁場の向きを決める。"},
+  {id:49, cat:"電磁気", t:"磁束密度と磁場の関係", f:"B = μH , Φ = BS", v:"B:磁束密度[T], μ:透磁率, Φ:磁束[Wb], S:面積", m:"磁束密度Bは「1m<sup>2</sup>あたりの磁束の本数」。"},
+  {id:50, cat:"電磁気", t:"電流が磁場から受ける力", f:"F = IBl sinθ", v:"I:電流, B:磁束密度, l:導線の長さ, θ:電流と磁場の角", m:"フレミングの左手の法則（電・磁・力）で向きを決める。"},
+  {id:51, cat:"電磁気", t:"ローレンツ力（荷電粒子が磁場から受ける力）", f:"f = qvB sinθ", v:"q:電気量の大きさ, v:速さ, B:磁束密度", m:"負電荷（電子）の場合は電流の向きが運動と逆向きになる！"},
+  {id:52, cat:"電磁気", t:"ファラデーの電磁誘導の法則", f:"V = − N (ΔΦ / Δt)", v:"N:コイルの巻数, ΔΦ:磁束の変化, Δt:時間", m:"レンツの法則：磁束の変化を妨げる向きに誘導起電力が生じる。"},
+  {id:53, cat:"電磁気", t:"磁場を横切る導体棒の誘導起電力", f:"V = vBl", v:"v:導体棒の速さ, B:磁束密度, l:棒の長さ", m:"棒の中の自由電子がローレンツ力を受けて偏ることで生じる。"},
+  {id:54, cat:"電磁気", t:"自己誘導の起電力とコイルのエネルギー", f:"V = − L (ΔI / Δt) , U = ½LI<sup>2</sup>", v:"L:自己インダクタンス[H], I:電流", m:"コイルは「電流の変化」を嫌う素子。"},
+
+  // 原子 (6)
+  {id:55, cat:"原子", t:"光子のエネルギーと運動量", f:"E = hν = hc / λ , p = h / λ", v:"h:プランク定数, ν:振動数, c:光速, λ:波長", m:"光の粒子性を表す最も基本的な式。"},
+  {id:56, cat:"原子", t:"光電効果のエネルギー式", f:"K<sub>max</sub> = hν − W", v:"K<sub>max</sub>:光電子の最大運動エネルギー, W:仕事関数", m:"限界振動数 ν<sub>0</sub> = W/h より小さい振動数の光では飛び出さない。"},
+  {id:57, cat:"原子", t:"ド・ブロイ波長（物質波）", f:"λ = h / p = h / (mv)", v:"h:プランク定数, p:運動量, m:質量, v:速さ", m:"電子などの粒子も波の性質を持つことを表す式。"},
+  {id:58, cat:"原子", t:"ボーアの振動数条件（水素原子のスペクトル）", f:"hν = E<sub>n</sub> − E<sub>n'</sub>", v:"E<sub>n</sub>:高い準位のエネルギー, E<sub>n'</sub>:低い準位のエネルギー", m:"エネルギー準位の差に等しい光子が放出・吸収される。"},
+  {id:59, cat:"原子", t:"放射性崩壊の半減期の式", f:"N = N<sub>0</sub> (½)<sup>t / T</sup>", v:"N:時間t後の原子核数, N<sub>0</sub>:最初の数, T:半減期", m:"半減期Tが経過するごとに個数が半分になる。"},
+  {id:60, cat:"原子", t:"質量とエネルギーの等価性（質量欠損）", f:"E = Δm c<sup>2</sup>", v:"Δm:質量欠損[kg], c:光速(約3.0×10<sup>8</sup>m/s)", m:"核反応で減った質量の分だけ莫大なエネルギーが放出される。"}
+];
+
+let currentCat = "all";
+let deck = [...DATA];
+let idx = 0;
+let isFlipped = false;
+let mastered = JSON.parse(localStorage.getItem("phys60_mastered") || "{}");
+
+function saveMastered() {
+  localStorage.setItem("phys60_mastered", JSON.stringify(mastered));
+  const count = Object.values(mastered).filter(Boolean).length;
+  document.getElementById("masteredCount").textContent = `習得済み: ${count} / 60`;
+}
+
+function filterDeck(cat) {
+  currentCat = cat;
+  if (cat === "all") deck = [...DATA];
+  else if (cat === "weak") deck = DATA.filter(d => !mastered[d.id]);
+  else deck = DATA.filter(d => d.cat === cat);
+  idx = 0;
+  isFlipped = false;
+  render();
+}
+
+function shuffleDeck() {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  idx = 0;
+  isFlipped = false;
+  render();
+}
+
+function resetProgress() {
+  if (!confirm("習得済みの記録をすべてリセットしますか？")) return;
+  mastered = {};
+  saveMastered();
+  if (currentCat === "weak") filterDeck("weak");
+  else render();
+}
+
+function flipCard() {
+  if (deck.length === 0) return;
+  isFlipped = !isFlipped;
+  document.getElementById("card").classList.toggle("flipped", isFlipped);
+}
+
+function nextCard() {
+  if (deck.length === 0) return;
+  idx = (idx + 1) % deck.length;
+  isFlipped = false;
+  render();
+}
+
+function prevCard() {
+  if (deck.length === 0) return;
+  idx = (idx - 1 + deck.length) % deck.length;
+  isFlipped = false;
+  render();
+}
+
+function markCard(ok) {
+  if (deck.length === 0) return;
+  const item = deck[idx];
+  mastered[item.id] = ok;
+  saveMastered();
+  if (currentCat === "weak" && ok) {
+    deck.splice(idx, 1);
+    if (idx >= deck.length) idx = 0;
+    isFlipped = false;
+    render();
+  } else {
+    nextCard();
+  }
+}
+
+function render() {
+  const cardEl = document.getElementById("card");
+  cardEl.classList.toggle("flipped", isFlipped);
+  if (deck.length === 0) {
+    document.getElementById("counter").textContent = "0 / 0";
+    document.getElementById("fCat").textContent = "完了";
+    document.getElementById("fStat").textContent = "";
+    document.getElementById("fTitle").textContent = "要復習カードはすべて習得済みです！🎉";
+    return;
+  }
+  const item = deck[idx];
+  document.getElementById("counter").textContent = `${idx + 1} / ${deck.length}`;
+  document.getElementById("fCat").textContent = `No.${item.id} ${item.cat}`;
+  document.getElementById("bCat").textContent = `No.${item.id} ${item.cat}`;
+  const statText = mastered[item.id] ? "✅ 習得済" : "📝 未習得";
+  const statColor = mastered[item.id] ? "#16a34a" : "#dc2626";
+  document.getElementById("fStat").textContent = statText;
+  document.getElementById("fStat").style.color = statColor;
+  document.getElementById("bStat").textContent = statText;
+  document.getElementById("bStat").style.color = statColor;
+
+  document.getElementById("fTitle").textContent = item.t;
+  document.getElementById("bFormula").innerHTML = item.f;
+  document.getElementById("bVars").innerHTML = item.v;
+  document.getElementById("bMemo").innerHTML = item.m;
+}
+
+document.getElementById("tabs").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("tab")) return;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  e.target.classList.add("active");
+  filterDeck(e.target.dataset.cat);
+});
+
+saveMastered();
+render();
+</script>
+</body>
+</html>
